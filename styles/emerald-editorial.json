@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"title": "Emerald Editorial",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "surface", "name": "Surface", "color": "#ffffff" },
+				{ "slug": "surface-muted", "name": "Surface Muted", "color": "#f4f8f6" },
+				{ "slug": "ink", "name": "Text Primary", "color": "#0f1c18" },
+				{ "slug": "ink-muted", "name": "Text Secondary", "color": "#4b5f58" },
+				{ "slug": "primary", "name": "Primary", "color": "#059669" },
+				{ "slug": "primary-dark", "name": "Primary Dark", "color": "#047857" },
+				{ "slug": "secondary", "name": "Secondary", "color": "#0d9488" },
+				{ "slug": "accent", "name": "Accent", "color": "#10b981" },
+				{ "slug": "border", "name": "Border", "color": "#dce7e2" },
+				{ "slug": "dark-surface", "name": "Dark Surface", "color": "#064e3b" }
+			]
+		}
+	}
+}

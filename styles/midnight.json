@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"title": "Cyber Midnight",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "surface", "name": "Surface", "color": "#0b1120" },
+				{ "slug": "surface-muted", "name": "Surface Muted", "color": "#151e2f" },
+				{ "slug": "ink", "name": "Text Primary", "color": "#f8fafc" },
+				{ "slug": "ink-muted", "name": "Text Secondary", "color": "#94a3b8" },
+				{ "slug": "primary", "name": "Primary", "color": "#38bdf8" },
+				{ "slug": "primary-dark", "name": "Primary Dark", "color": "#0ea5e9" },
+				{ "slug": "secondary", "name": "Secondary", "color": "#8b5cf6" },
+				{ "slug": "accent", "name": "Accent", "color": "#22d3ee" },
+				{ "slug": "border", "name": "Border", "color": "#263449" },
+				{ "slug": "dark-surface", "name": "Dark Surface", "color": "#020617" }
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--surface)",
+			"text": "var(--wp--preset--color--ink)"
+		},
+		"elements": {
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--primary)",
+					"text": "#0f172a"
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--primary-dark)",
+						"text": "#ffffff"
+					}
+				}
+			}
+		}
+	}
+}

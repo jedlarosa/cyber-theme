@@ -1,0 +1,35 @@
+/* Cyber Theme × Cyber Builder Compatibility Layer */
+
+/* Allow Cyber Builder documents to span edge-to-edge cleanly without constrained double-padding */
+.cb-page.cb-layout-theme .cyber-page-content {
+	max-width: 100%;
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.cb-page.cb-layout-theme .cyber-page-content > .cb-document {
+	max-width: 100%;
+	width: 100%;
+}
+
+/* Remove empty title wrapper space when "Hide Theme Page Title" is enabled in Cyber Builder */
+.cb-hide-page-title .cyber-page-header {
+	display: none;
+}
+
+/* Remove extra margin between sticky theme header/footer and full-width Cyber Builder canvas */
+.cb-canvas-fullwidth .wp-site-blocks {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.cb-canvas-fullwidth .cb-fullwidth-main {
+	width: 100%;
+	margin: 0;
+}
+
+/* Ensure Theme Builder custom headers & footers span cleanly without root horizontal padding */
+.cb-theme-header,
+.cb-theme-footer {
+	width: 100%;
+}

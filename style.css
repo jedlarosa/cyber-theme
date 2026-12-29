@@ -1,0 +1,135 @@
+/*
+Theme Name: Cyber Theme
+Theme URI: https://github.com/jedlarosa/cyber-theme
+Author: Jed Larosa
+Author URI: https://github.com/jedlarosa
+Description: A fast, lightweight WordPress Full Site Editing (FSE) block theme purpose-built as the official companion theme for the Cyber Builder visual website builder. Features synced design tokens, zero-conflict canvas parity, multiple style variations, and clean semantic templates.
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 8.1
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: cyber-theme
+Tags: full-site-editing, block-patterns, block-styles, style-variations, custom-colors, custom-logo, custom-menu, editor-style, featured-images, one-column, wide-blocks, threaded-comments, translation-ready, accessibility-ready, portfolio, blog
+*/
+
+/* Base typography & rendering polish — intentionally lightweight and safe inside Cyber Builder's canvas iframe */
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+figcaption {
+	text-wrap: pretty;
+}
+
+/* Accessible keyboard focus ring */
+:where(.wp-site-blocks a, .wp-site-blocks button, .wp-site-blocks input, .wp-site-blocks textarea, .wp-site-blocks select):focus-visible {
+	outline: 2px solid var(--wp--preset--color--primary, #2563eb);
+	outline-offset: 2px;
+}
+
+/* Crisp header navigation & sticky glass effect */
+.cyber-site-header {
+	position: sticky;
+	top: 0;
+	z-index: 40;
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+}
+
+.admin-bar .cyber-site-header {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	.admin-bar .cyber-site-header {
+		top: 46px;
+	}
+}
+
+.cyber-site-header .wp-block-navigation a {
+	transition: color 0.15s ease;
+}
+
+.cyber-site-header .wp-block-navigation a:hover {
+	color: var(--wp--preset--color--primary, #2563eb);
+}
+
+/* Blog & archive post cards */
+.cyber-post-card {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cyber-post-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+	border-color: var(--wp--preset--color--primary, #2563eb) !important;
+}
+
+.cyber-post-card .wp-block-post-featured-image {
+	overflow: hidden;
+	border-radius: 10px;
+}
+
+.cyber-post-card .wp-block-post-featured-image img {
+	transition: transform 0.35s ease;
+}
+
+.cyber-post-card:hover .wp-block-post-featured-image img {
+	transform: scale(1.03);
+}
+
+/* Subtle button hover motion */
+.wp-block-button__link {
+	transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.wp-block-button__link:hover {
+	opacity: 0.92;
+}
+
+/* Forms & search inputs */
+.wp-block-search__input {
+	border-radius: 8px;
+	border: 1px solid var(--wp--preset--color--border, #e2e8f0);
+	padding: 0.65rem 0.95rem;
+}
+
+.wp-block-search__button {
+	border-radius: 8px;
+}
+
+/* Comments & single post polish */
+.cyber-single-content img {
+	border-radius: 10px;
+}
+
+/* Skip link accessibility */
+.skip-link.screen-reader-text:focus {
+	background-color: var(--wp--preset--color--primary, #2563eb);
+	color: #ffffff;
+	padding: 12px 18px;
+	border-radius: 8px;
+	text-decoration: none;
+	font-weight: 600;
+}
