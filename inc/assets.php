@@ -1,6 +1,6 @@
 <?php
 /**
- * Theme stylesheet loading (lightweight and zero-bloat).
+ * Theme stylesheet & conditional asset loading (lightweight and zero-bloat).
  *
  * @package CyberTheme
  */
@@ -12,6 +12,11 @@ if (! defined('ABSPATH')) {
 }
 
 add_action('wp_enqueue_scripts', static function (): void {
+    $googleFontsUrl = cyber_theme_get_google_fonts_url();
+    if ($googleFontsUrl !== '') {
+        wp_enqueue_style('cyber-theme-google-fonts', $googleFontsUrl, [], null);
+    }
+
     wp_enqueue_style(
         'cyber-theme-style',
         get_stylesheet_uri(),
@@ -19,12 +24,27 @@ add_action('wp_enqueue_scripts', static function (): void {
         CYBER_THEME_VERSION
     );
 
+    $dynamicCss = cyber_theme_compile_dynamic_css();
+    if ($dynamicCss !== '') {
+        wp_add_inline_style('cyber-theme-style', $dynamicCss);
+    }
+
     if (defined('CYBER_BUILDER_VERSION')) {
         wp_enqueue_style(
             'cyber-theme-cb-compat',
             CYBER_THEME_URI . 'assets/css/cyber-builder.css',
             ['cyber-theme-style'],
             CYBER_THEME_VERSION
+        );
+    }
+
+    if (cyber_theme_get_option('back_to_top', true)) {
+        wp_enqueue_script(
+            'cyber-theme-utils',
+            CYBER_THEME_URI . 'assets/js/theme.js',
+            [],
+            CYBER_THEME_VERSION,
+            true
         );
     }
 });

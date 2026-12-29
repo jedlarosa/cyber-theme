@@ -94,6 +94,37 @@ if ($activeStylesheet === 'cyber-theme') {
         $res = $bridge->intercept_template_part(null, $headerBlock);
         ct_assert($res === null || str_contains($res, 'cb-theme-header'), 'BlockThemeBridge handles Cyber Theme header template part');
     }
+
+    // Verify Customizer support (restores Appearance -> Customize on FSE block themes)
+    ct_assert(has_action('customize_register') !== false, 'Registers customize_register hook (restores Appearance -> Customize)');
+
+    // Verify Theme Options schema, sanitization & dynamic CSS compilation
+    $opts = cyber_theme_get_options();
+    ct_assert((int) $opts['container_width'] >= 900, 'Theme Options defaults loaded cleanly');
+    $sanitized = cyber_theme_sanitize_options([
+        'primary_color'   => '#10b981',
+        'container_width' => 1320,
+        'blog_columns'    => 2,
+        'heading_font'    => 'plus-jakarta-sans',
+    ]);
+    ct_assert($sanitized['primary_color'] === '#10b981', 'Options sanitizer preserves valid hex color');
+    ct_assert($sanitized['container_width'] === 1320, 'Options sanitizer clamps container width');
+    ct_assert($sanitized['blog_columns'] === 2, 'Options sanitizer validates blog columns');
+    ct_assert($sanitized['heading_font'] === 'plus-jakarta-sans', 'Options sanitizer validates curated Google font');
+
+    $dynCss = cyber_theme_compile_dynamic_css();
+    ct_assert(str_contains($dynCss, '--wp--style--global--content-size:'), 'Dynamic CSS emits layout container custom property');
+
+    // Verify Required Plugins dependency manager includes Cyber Builder & ACF
+    $reqPlugins = cyber_theme_get_required_plugins();
+    $slugs      = array_map(static fn (array $p): string => (string) ($p['slug'] ?? ''), $reqPlugins);
+    ct_assert(in_array('cyber-builder', $slugs, true), 'Required Plugins includes cyber-builder');
+    ct_assert(in_array('advanced-custom-fields', $slugs, true), 'Required Plugins includes advanced-custom-fields (ACF)');
+
+    // Verify ACF compatibility helper & Local JSON path
+    ct_assert(function_exists('cyber_theme_get_field'), 'ACF safe fallback helper cyber_theme_get_field() exists');
+    ct_assert(cyber_theme_get_field('_protected_key', 1, 'fallback') === 'fallback', 'ACF helper blocks protected underscore keys');
+    ct_assert(is_dir(dirname(__DIR__) . '/acf-json'), 'ACF Local JSON directory acf-json/ exists');
 }
 
 echo "\nSummary: {$passed} passed, {$failed} failed.\n";

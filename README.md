@@ -4,6 +4,17 @@
 
 ## Key Features
 
+- **Theme Options & Native WordPress Customizer (`inc/options.php`, `inc/customizer.php`, `inc/theme-options.php`)**
+  - Restores **Appearance → Customize** on WordPress FSE Block Themes with instant `postMessage` live preview.
+  - Tabbed **Appearance → Cyber Theme Options** dashboard synced 1:1 with the Customizer via `cyber_theme_options`:
+    - Brand Colors (Primary, Secondary, Accent, Surface, Text) & Cyber Builder Global Styles sync
+    - Container / Wide Widths, Sticky Header, Frosted Glass Header, Optional Header CTA Button
+    - Curated Google Fonts & System Font selector with automatic Google Fonts loading + Base Font Size
+    - Blog Archive Grid Columns (1–3), Excerpt Length, Reading Time Badge, Post Meta toggle
+    - Dynamic Footer Copyright (`{year}`, `{site}`), Floating Back-to-Top button, Export JSON & Reset to Defaults
+- **Required Plugins & ACF Integration (`inc/required-plugins.php`, `inc/acf-compat.php`)**
+  - Declares **Cyber Builder** and **Advanced Custom Fields (ACF / ACF Pro)** as required companion plugins with a dismissible admin notice and 1-click Install / Activate buttons.
+  - Built-in **ACF Local JSON** (`acf-json/`) and programmatic **Cyber Theme: Page Display Options** field group (Hero Eyebrow, Page Subtitle, Hide Site Header, Hide Site Footer — bindable in Cyber Builder via `ACF Field` Dynamic Tags).
 - **Native Cyber Builder Integration (`inc/cyber-builder-compat.php`)**
   - Declares `cyber-builder` theme support (`theme-builder`, `global-tokens`, `full-width-canvas`).
   - Uses standard FSE `header` and `footer` template parts so Cyber Builder's `BlockThemeBridge` seamlessly replaces site headers, footers, Single, Archive, Search, and 404 templates whenever published.

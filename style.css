@@ -7,7 +7,7 @@ Description: A fast, lightweight WordPress Full Site Editing (FSE) block theme p
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Version: 1.0.0
+Version: 1.1.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: cyber-theme
@@ -132,4 +132,64 @@ figcaption {
 	border-radius: 8px;
 	text-decoration: none;
 	font-weight: 600;
+}
+
+/* Optional Header CTA button */
+.cyber-header-cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.55rem 1.15rem;
+	border-radius: 8px;
+	background-color: var(--wp--preset--color--primary, #2563eb);
+	color: #ffffff !important;
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-decoration: none !important;
+	white-space: nowrap;
+	transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.cyber-header-cta:hover {
+	opacity: 0.9;
+	transform: translateY(-1px);
+}
+
+/* Reading time badge on single posts */
+.cyber-reading-time {
+	margin-left: 0.45rem;
+	color: var(--wp--preset--color--ink-muted, #64748b);
+}
+
+/* Floating Back-to-Top button */
+.cyber-back-to-top {
+	position: fixed;
+	right: 22px;
+	bottom: 22px;
+	z-index: 90;
+	width: 42px;
+	height: 42px;
+	border-radius: 999px;
+	border: 1px solid var(--wp--preset--color--border, #e2e8f0);
+	background: var(--wp--preset--color--primary, #2563eb);
+	color: #ffffff;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+	box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(10px);
+	transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.cyber-back-to-top.is-visible {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+.cyber-back-to-top:hover {
+	transform: translateY(-2px);
 }
