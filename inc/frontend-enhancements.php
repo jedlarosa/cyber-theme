@@ -88,8 +88,74 @@ add_filter('render_block', static function (string $blockContent, array $block):
         }
     }
 
+    // Append related posts grid below single blog post content when enabled.
+    if ($blockName === 'core/post-content' && is_singular('post') && cyber_theme_get_option('show_related_posts', true)) {
+        $relatedHtml = cyber_theme_render_related_posts(get_queried_object_id());
+        if ($relatedHtml !== '') {
+            $blockContent .= $relatedHtml;
+        }
+    }
+
     return $blockContent;
 }, 20, 2);
+
+/**
+ * Render up to 3 related posts in the same category below a single blog post.
+ */
+function cyber_theme_render_related_posts(int $postId): string
+{
+    if ($postId <= 0) {
+        return '';
+    }
+
+    $catIds = wp_get_post_categories($postId, ['fields' => 'ids']);
+    $args   = [
+        'post_type'           => 'post',
+        'post_status'         => 'publish',
+        'posts_per_page'      => 3,
+        'post__not_in'        => [$postId],
+        'ignore_sticky_posts' => true,
+        'no_found_rows'       => true,
+    ];
+    if (is_array($catIds) && $catIds !== []) {
+        $args['category__in'] = array_map('absint', $catIds);
+    }
+
+    $posts = get_posts($args);
+    if ($posts === []) {
+        return '';
+    }
+
+    ob_start();
+    ?>
+    <section class="cyber-related-posts" aria-label="<?php esc_attr_e('Related Articles', 'cyber-theme'); ?>">
+        <h3 class="cyber-related-heading"><?php esc_html_e('Related Articles', 'cyber-theme'); ?></h3>
+        <div class="cyber-related-grid">
+            <?php foreach ($posts as $item) : ?>
+                <article class="cyber-related-card">
+                    <?php if (has_post_thumbnail($item->ID)) : ?>
+                        <a class="cyber-related-thumb" href="<?php echo esc_url(get_permalink($item->ID)); ?>">
+                            <?php echo get_the_post_thumbnail($item->ID, 'medium_large', ['loading' => 'lazy']); ?>
+                        </a>
+                    <?php endif; ?>
+                    <div class="cyber-related-meta"><?php echo esc_html(get_the_date('', $item->ID)); ?></div>
+                    <h4 class="cyber-related-title">
+                        <a href="<?php echo esc_url(get_permalink($item->ID)); ?>"><?php echo esc_html(get_the_title($item->ID)); ?></a>
+                    </h4>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </section>
+    <?php
+    return (string) ob_get_clean();
+}
+
+// Render slim reading progress bar at top of single blog posts when enabled.
+add_action('wp_body_open', static function (): void {
+    if (is_singular('post') && cyber_theme_get_option('show_reading_progress', true)) {
+        echo '<div id="cyber-reading-progress" class="cyber-reading-progress" aria-hidden="true"></div>';
+    }
+}, 5);
 
 // Render optional custom head code (saved only by unfiltered_html admins).
 add_action('wp_head', static function (): void {

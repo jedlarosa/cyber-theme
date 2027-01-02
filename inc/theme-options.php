@@ -38,6 +38,28 @@ add_action('admin_init', static function (): void {
         exit;
     }
 
+    // Handle Import Options JSON action.
+    if (
+        isset($_POST['cyber_theme_action']) &&
+        $_POST['cyber_theme_action'] === 'import_options' &&
+        current_user_can('edit_theme_options')
+    ) {
+        check_admin_referer('cyber_theme_import_options');
+        $rawJson = isset($_POST['cyber_theme_import_json']) ? trim(wp_unslash((string) $_POST['cyber_theme_import_json'])) : '';
+        $decoded = json_decode($rawJson, true);
+        $payload = is_array($decoded) && isset($decoded['options']) && is_array($decoded['options'])
+            ? $decoded['options']
+            : (is_array($decoded) ? $decoded : null);
+
+        if ($payload !== null) {
+            update_option(CYBER_THEME_OPTIONS_KEY, cyber_theme_sanitize_options($payload));
+            wp_safe_redirect(add_query_arg(['page' => 'cyber-theme-options', 'tab' => 'tools', 'imported' => '1'], admin_url('themes.php')));
+            exit;
+        }
+        wp_safe_redirect(add_query_arg(['page' => 'cyber-theme-options', 'tab' => 'tools', 'import_error' => '1'], admin_url('themes.php')));
+        exit;
+    }
+
     // Handle JSON Export download.
     if (
         isset($_GET['cyber_theme_export']) &&
@@ -125,6 +147,12 @@ function cyber_theme_render_options_page(): void
         <?php endif; ?>
         <?php if (isset($_GET['reset']) && $_GET['reset'] === '1') : ?>
             <div class="notice notice-info is-dismissible"><p><?php esc_html_e('Cyber Theme options restored to defaults.', 'cyber-theme'); ?></p></div>
+        <?php endif; ?>
+        <?php if (isset($_GET['imported']) && $_GET['imported'] === '1') : ?>
+            <div class="notice notice-success is-dismissible"><p><?php esc_html_e('Cyber Theme options imported and applied cleanly.', 'cyber-theme'); ?></p></div>
+        <?php endif; ?>
+        <?php if (isset($_GET['import_error']) && $_GET['import_error'] === '1') : ?>
+            <div class="notice notice-error is-dismissible"><p><?php esc_html_e('Invalid JSON payload. Please paste a valid exported Cyber Theme options JSON file.', 'cyber-theme'); ?></p></div>
         <?php endif; ?>
 
         <nav class="nav-tab-wrapper" style="margin-bottom:20px;">
@@ -314,6 +342,16 @@ function cyber_theme_render_options_page(): void
                                     <input type="checkbox" name="cyber_theme_options[show_reading_time]" value="1" <?php checked(! empty($opts['show_reading_time'])); ?> />
                                     <?php esc_html_e('Show estimated reading time badge on single blog posts', 'cyber-theme'); ?>
                                 </label>
+                                <input type="hidden" name="cyber_theme_options[show_reading_progress]" value="0" />
+                                <label style="display:block;margin-bottom:8px;">
+                                    <input type="checkbox" name="cyber_theme_options[show_reading_progress]" value="1" <?php checked(! empty($opts['show_reading_progress'])); ?> />
+                                    <?php esc_html_e('Show top reading progress bar on single blog posts', 'cyber-theme'); ?>
+                                </label>
+                                <input type="hidden" name="cyber_theme_options[show_related_posts]" value="0" />
+                                <label style="display:block;margin-bottom:8px;">
+                                    <input type="checkbox" name="cyber_theme_options[show_related_posts]" value="1" <?php checked(! empty($opts['show_related_posts'])); ?> />
+                                    <?php esc_html_e('Show related posts grid below single articles', 'cyber-theme'); ?>
+                                </label>
                                 <input type="hidden" name="cyber_theme_options[show_post_meta]" value="0" />
                                 <label style="display:block;">
                                     <input type="checkbox" name="cyber_theme_options[show_post_meta]" value="1" <?php checked(! empty($opts['show_post_meta'])); ?> />
@@ -391,9 +429,9 @@ function cyber_theme_render_options_page(): void
                 </div>
 
                 <div style="background:#ffffff;border:1px solid #d8e1ec;border-radius:12px;padding:22px;">
-                    <h2 style="margin-top:0;font-size:16px;"><?php esc_html_e('Export & Reset Options', 'cyber-theme'); ?></h2>
-                    <p style="color:#475569;font-size:13px;"><?php esc_html_e('Download a JSON backup of your Cyber Theme options or restore factory defaults.', 'cyber-theme'); ?></p>
-                    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                    <h2 style="margin-top:0;font-size:16px;"><?php esc_html_e('Export, Import & Reset Options', 'cyber-theme'); ?></h2>
+                    <p style="color:#475569;font-size:13px;"><?php esc_html_e('Transfer your Cyber Theme configuration via JSON or restore factory defaults.', 'cyber-theme'); ?></p>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
                         <a href="<?php echo esc_url($exportUrl); ?>" class="button"><?php esc_html_e('Export Options JSON', 'cyber-theme'); ?></a>
                         <form method="post" onsubmit="return confirm('Reset all Cyber Theme options back to defaults?');">
                             <?php wp_nonce_field('cyber_theme_reset_options'); ?>
@@ -401,6 +439,14 @@ function cyber_theme_render_options_page(): void
                             <button type="submit" class="button button-link-delete"><?php esc_html_e('Reset to Defaults', 'cyber-theme'); ?></button>
                         </form>
                     </div>
+                    <form method="post">
+                        <?php wp_nonce_field('cyber_theme_import_options'); ?>
+                        <input type="hidden" name="cyber_theme_action" value="import_options" />
+                        <textarea name="cyber_theme_import_json" rows="4" class="large-text code" placeholder='{"options": {"primary_color": "#2563eb"}}'></textarea>
+                        <p style="margin:8px 0 0;">
+                            <button type="submit" class="button button-secondary"><?php esc_html_e('Import Options JSON', 'cyber-theme'); ?></button>
+                        </p>
+                    </form>
                 </div>
 
                 <div style="background:#ffffff;border:1px solid #d8e1ec;border-radius:12px;padding:22px;">

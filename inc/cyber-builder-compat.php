@@ -52,13 +52,30 @@ add_action('wp_enqueue_scripts', static function (): void {
         return;
     }
 
-    $css = ':root{'
-        . '--wp--preset--color--primary:var(--cb-color-primary, #2563eb);'
-        . '--wp--preset--color--secondary:var(--cb-color-secondary, #7c3aed);'
-        . '--wp--preset--color--accent:var(--cb-color-accent, #06b6d4);'
-        . '--wp--preset--font-family--heading:var(--cb-font-heading, Inter, system-ui, sans-serif);'
-        . '--wp--preset--font-family--sans:var(--cb-font-body, Inter, system-ui, sans-serif);'
-        . '}';
+    $opts     = cyber_theme_get_options();
+    $defaults = cyber_theme_default_options();
+    $vars     = [];
 
-    wp_add_inline_style('cyber-theme-cb-compat', $css);
+    // Only pull Cyber Builder global tokens for colors/fonts not explicitly overridden in Cyber Theme Options/Customizer.
+    $colorBridges = [
+        'primary_color'   => ['--wp--preset--color--primary', 'var(--cb-color-primary, #2563eb)'],
+        'secondary_color' => ['--wp--preset--color--secondary', 'var(--cb-color-secondary, #7c3aed)'],
+        'accent_color'    => ['--wp--preset--color--accent', 'var(--cb-color-accent, #06b6d4)'],
+    ];
+    foreach ($colorBridges as $optKey => [$wpVar, $cbExpr]) {
+        if (strtolower((string) ($opts[$optKey] ?? '')) === strtolower((string) $defaults[$optKey])) {
+            $vars[] = "{$wpVar}:{$cbExpr};";
+        }
+    }
+
+    if (($opts['heading_font'] ?? 'system') === 'system') {
+        $vars[] = '--wp--preset--font-family--heading:var(--cb-font-heading, Inter, system-ui, sans-serif);';
+    }
+    if (($opts['body_font'] ?? 'system') === 'system') {
+        $vars[] = '--wp--preset--font-family--sans:var(--cb-font-body, Inter, system-ui, sans-serif);';
+    }
+
+    if ($vars !== []) {
+        wp_add_inline_style('cyber-theme-cb-compat', ':root{' . implode('', $vars) . '}');
+    }
 }, 25);

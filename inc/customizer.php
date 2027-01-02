@@ -110,14 +110,15 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
     ]);
 
     foreach ([
-        'sticky_header'     => __('Enable Sticky Header', 'cyber-theme'),
-        'glass_header'      => __('Enable Glass Backdrop Blur on Header', 'cyber-theme'),
-        'header_cta_enable' => __('Show Header Action Button (CTA)', 'cyber-theme'),
-    ] as $bKey => $bLabel) {
+        'sticky_header'     => [__('Enable Sticky Header', 'cyber-theme'), 'postMessage'],
+        'glass_header'      => [__('Enable Glass Backdrop Blur on Header', 'cyber-theme'), 'postMessage'],
+        'header_cta_enable' => [__('Show Header Action Button (CTA)', 'cyber-theme'), 'refresh'],
+    ] as $bKey => [$bLabel, $transport]) {
         $wp_customize->add_setting(CYBER_THEME_OPTIONS_KEY . "[{$bKey}]", [
             'type'              => 'option',
             'capability'        => 'edit_theme_options',
             'default'           => $defaults[$bKey],
+            'transport'         => $transport,
             'sanitize_callback' => 'rest_sanitize_boolean',
         ]);
         $wp_customize->add_control("cyber_theme_{$bKey}", [
@@ -206,6 +207,7 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
         'type'              => 'option',
         'capability'        => 'edit_theme_options',
         'default'           => $defaults['blog_columns'],
+        'transport'         => 'postMessage',
         'sanitize_callback' => static fn ($v): int => in_array(absint($v), [1, 2, 3], true) ? absint($v) : 3,
     ]);
     $wp_customize->add_control('cyber_theme_blog_columns', [
@@ -235,8 +237,10 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
     ]);
 
     foreach ([
-        'show_reading_time' => __('Show Estimated Reading Time on Posts', 'cyber-theme'),
-        'show_post_meta'    => __('Show Author & Date on Post Cards', 'cyber-theme'),
+        'show_reading_time'     => __('Show Estimated Reading Time on Posts', 'cyber-theme'),
+        'show_reading_progress' => __('Show Reading Progress Bar on Posts', 'cyber-theme'),
+        'show_related_posts'    => __('Show Related Posts Below Single Articles', 'cyber-theme'),
+        'show_post_meta'        => __('Show Author & Date on Post Cards', 'cyber-theme'),
     ] as $bk => $bl) {
         $wp_customize->add_setting(CYBER_THEME_OPTIONS_KEY . "[{$bk}]", [
             'type'              => 'option',

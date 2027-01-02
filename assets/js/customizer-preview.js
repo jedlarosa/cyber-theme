@@ -57,4 +57,30 @@
 			}
 		});
 	});
+
+	api('cyber_theme_options[sticky_header]', function (value) {
+		value.bind(function (to) {
+			document.querySelectorAll('.cyber-site-header').forEach(function (hdr) {
+				hdr.style.position = to ? 'sticky' : 'relative';
+			});
+		});
+	});
+
+	api('cyber_theme_options[glass_header]', function (value) {
+		value.bind(function (to) {
+			document.querySelectorAll('.cyber-site-header').forEach(function (hdr) {
+				hdr.style.backdropFilter = to ? 'blur(12px)' : 'none';
+				hdr.style.webkitBackdropFilter = to ? 'blur(12px)' : 'none';
+			});
+		});
+	});
+
+	api('cyber_theme_options[blog_columns]', function (value) {
+		value.bind(function (to) {
+			var cols = parseInt(to, 10) || 3;
+			document.querySelectorAll('.wp-block-post-template.is-layout-grid').forEach(function (grid) {
+				grid.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))';
+			});
+		});
+	});
 })(window.wp && window.wp.customize);

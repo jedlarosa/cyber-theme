@@ -38,7 +38,10 @@ add_action('wp_enqueue_scripts', static function (): void {
         );
     }
 
-    if (cyber_theme_get_option('back_to_top', true)) {
+    $needsThemeJs = (bool) cyber_theme_get_option('back_to_top', true)
+        || (is_singular('post') && (bool) cyber_theme_get_option('show_reading_progress', true));
+
+    if ($needsThemeJs) {
         wp_enqueue_script(
             'cyber-theme-utils',
             CYBER_THEME_URI . 'assets/js/theme.js',

@@ -103,10 +103,12 @@ function cyber_theme_default_options(): array
         'base_font_size'       => 16,
 
         // Blog & Reading
-        'blog_columns'         => 3,
-        'excerpt_length'       => 24,
-        'show_reading_time'    => true,
-        'show_post_meta'       => true,
+        'blog_columns'          => 3,
+        'excerpt_length'        => 24,
+        'show_reading_time'     => true,
+        'show_reading_progress' => true,
+        'show_related_posts'    => true,
+        'show_post_meta'        => true,
 
         // Footer & Extras
         'footer_copyright'     => '© {year} {site}. Built with Cyber Theme.',
@@ -171,6 +173,8 @@ function cyber_theme_sanitize_options(mixed $raw): array
         'glass_header',
         'header_cta_enable',
         'show_reading_time',
+        'show_reading_progress',
+        'show_related_posts',
         'show_post_meta',
         'back_to_top',
     ];
@@ -310,7 +314,7 @@ function cyber_theme_compile_dynamic_css(): string
     }
 
     if (empty($opts['glass_header'])) {
-        $css .= ".cyber-site-header{backdrop-filter:none;-webkit-backdrop-filter:none;}\n";
+        $css .= ".cyber-site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background-color:var(--wp--preset--color--surface,#ffffff) !important;}\n";
     }
 
     $blogCols = (int) ($opts['blog_columns'] ?? 3);

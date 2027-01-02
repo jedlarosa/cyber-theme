@@ -125,6 +125,11 @@ if ($activeStylesheet === 'cyber-theme') {
     ct_assert(function_exists('cyber_theme_get_field'), 'ACF safe fallback helper cyber_theme_get_field() exists');
     ct_assert(cyber_theme_get_field('_protected_key', 1, 'fallback') === 'fallback', 'ACF helper blocks protected underscore keys');
     ct_assert(is_dir(dirname(__DIR__) . '/acf-json'), 'ACF Local JSON directory acf-json/ exists');
+
+    // Verify reading progress & related posts features
+    ct_assert(array_key_exists('show_reading_progress', $opts), 'Option show_reading_progress exists');
+    ct_assert(array_key_exists('show_related_posts', $opts), 'Option show_related_posts exists');
+    ct_assert(function_exists('cyber_theme_render_related_posts'), 'Related posts renderer function exists');
 }
 
 echo "\nSummary: {$passed} passed, {$failed} failed.\n";

@@ -15,7 +15,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('CYBER_THEME_VERSION', '1.1.0');
+define('CYBER_THEME_VERSION', '1.2.0');
 define('CYBER_THEME_DIR', trailingslashit(get_template_directory()));
 define('CYBER_THEME_URI', trailingslashit(get_template_directory_uri()));
 
